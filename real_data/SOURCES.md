@@ -203,6 +203,121 @@ after switch-off, followed by a slower relaxation. Citation: `armentagamez2026` 
 
 ---
 
+### Dataset 5 — Paściak et al. 2021 (raw data, not digitised)
+
+**Files:** `pasciak2021_au_sio2_532nm_top.csv`, `..._top_stirring.csv`, `..._front_stirring.csv`, `..._front.csv`
+(`time_s, delta_T_C, T_C, laser_on, std_C`)
+**Source:** the authors' data file on Zenodo, https://doi.org/10.5281/zenodo.6334826 (CC BY 4.0), sheet `Figure2a`
+(Figure 2A of the article). The file is kept unchanged as `pasciak2021_data.xlsx`
+(md5 `c4d5f8f0e0e324267111c1ddf2c9ab01`, the checksum listed on Zenodo). Converted with `convert_pasciak2021.py`.
+
+These curves are the authors' own measured values, so the digitisation pipeline of Section 1 does not apply.
+The conversion keeps the raw samples (no interpolation, no smoothing, no fit) and only (1) drops empty cells,
+(2) drops the samples before the laser switch-on and shifts time so that the switch-on is at t = 0, and
+(3) adds `T_C = 23 + delta_T_C`.
+
+| Parameter | Value (from the article, Experimental Details) |
+|-----------|-------|
+| Nanoparticle | Au@SiO2, one batch for all four curves |
+| Sample | 2 mL colloid in a quartz fluorescence cuvette (10 mm optical path), 2 cm height |
+| Laser | 532 nm diode laser, 200 mW, mean power density 1.6 W/cm², spot 4 mm |
+| Temperature | thermographic camera (FLIR T540), averaged over the whole visible sample area |
+| Room | air-conditioned at 23 °C; `T_env = 23` is a nominal offset, the file gives the temperature increase |
+| Switch-on | shutter opened 70 s after the recording started (→ t = 0) |
+| t_off | 45 min of irradiation → 2700 s after switch-on; the data start to fall right after it |
+| Cooling | recorded for the next 60 min |
+| Sampling | about 1 s (a few steps of 0.13–0.2 s) |
+
+| Label | Column in the file | Setup | Points | Peak ΔT |
+|-------|-------------------|-------|--------|---------|
+| DS5a | Top | camera above the sample, no stirring | 6290 | 5.25 °C |
+| DS5b | Top Stirring | camera above the sample, magnetic stirring | 6287 | 4.90 °C |
+| DS5c | Front Stirring | camera on the cuvette wall, magnetic stirring | 6573 | 4.78 °C |
+| DS5d | Front | camera on the cuvette wall, no stirring | 6248 | 4.62 °C |
+
+The figure caption calls the two camera positions "top" and "side view"; the file calls the second one "Front".
+The `std` column of the file is copied as `std_C`; its meaning is not stated in the file.
+The same sheet set also holds a droplet curve (`Figure2d`); it is not used, because its time column has repeated and
+out-of-order time stamps and the article reports that the droplet shrinks by evaporation during the measurement.
+
+```bibtex
+@article{pasciak2021,
+  author  = {Pa\'{s}ciak, Agnieszka and Pilch-Wr\'{o}bel, Aleksandra and Marciniak, {\L}ukasz and
+             Schuck, P. James and Bednarkiewicz, Artur},
+  title   = {Standardization of Methodology of Light-to-Heat Conversion Efficiency Determination
+             for Colloidal Nanoheaters},
+  journal = {ACS Applied Materials \& Interfaces},
+  volume  = {13},
+  number  = {37},
+  pages   = {44556--44567},
+  year    = {2021},
+  doi     = {10.1021/acsami.1c12409},
+  note    = {Open Access, CC BY 4.0. PMCID: PMC8461604.}
+}
+@dataset{pasciak2021data,
+  author    = {Pa\'{s}ciak, Agnieszka and Pilch-Wr\'{o}bel, Aleksandra and Marciniak, {\L}ukasz and
+               Schuck, P. James and Bednarkiewicz, Artur},
+  title     = {Standardization of Methodology of Light-to-Heat Conversion Efficiency Determination
+               for Colloidal Nanoheaters},
+  publisher = {Zenodo},
+  year      = {2021},
+  doi       = {10.5281/zenodo.6334826},
+  note      = {Dataset, CC BY 4.0.}
+}
+```
+
+---
+
+## 3 · a and k reported by the authors
+
+Only numbers printed in the articles are listed (read 2026-12-16 from the PMC full texts and, for Dataset 5, the
+supporting information). Where an article gives a time constant τ, k = 1/τ is computed here.
+
+| Curve | a (°C/s) | k (1/s) | Source | Same curve as ours? |
+|-------|----------|---------|--------|---------------------|
+| DS1 | not reported | 0.0024 (slope of ln(ΔT/ΔT_max) during cooling, R² = 0.9995) | Vikas 2023, Table 1: 10×38 nm GNR, 20 µg/mL, laser | yes: same particle, concentration and laser. Our whole-curve fit gives k = 1/381 s = 0.00262 |
+| DS2a, DS2b | not reported | not reported for the GNR curves | Sánchez 2014 | — |
+| DS3, DS4 | not reported | not reported | Armenta-Gamez 2026 (gives only η = 90 % and 48 %, Table 1) | — |
+| DS5a–DS5d | see the table below | see the table below | Paściak 2021, SI Table S2 | uncertain, see the note below |
+
+Sánchez 2014 gives one related number that does **not** come from the GNR curves: a calibration with an electric
+resistor in the same 500 µL volume gives the system time constant τ = 256.05 s (Table 1; k = 1/τ = 0.00391 1/s),
+with thermal conductance C_d ≈ 0.051 W/K and thermal capacitance 13.06 J/K (text and Table 1).
+
+**Dataset 5.** SI Table S2 gives, for each of three repeats per setup, the temperature rise dT, two time constants
+(τ_decay from the cooling part, Roper's method; τ_rise from the heating part) and a (Wang's model, K/s per the article).
+The k columns and the means are computed here from the printed values.
+
+| Setup (label) | Run | dT (°C) | τ_decay (s) | τ_rise (s) | a (K/s) | k_cool = 1/τ_decay | k_heat = 1/τ_rise |
+|---------------|-----|---------|-------------|------------|---------|--------------------|-------------------|
+| Top (DS5a) | 1 | 5.87 | 591.7 | 545.7 | 0.01088 | 0.00169 | 0.00183 |
+| | 2 | 5.98 | 584.8 | 544.9 | 0.01111 | 0.00171 | 0.00184 |
+| | 3 | 6.04 | 588.2 | 568.0 | 0.01067 | 0.00170 | 0.00176 |
+| | mean | 5.96 | 588.2 | 552.9 | 0.01089 | | |
+| Top Stirring (DS5b) | 1 | 5.08 | 546.4 | 512.6 | 0.00999 | 0.00183 | 0.00195 |
+| | 2 | 4.96 | 549.5 | 506.3 | 0.00985 | 0.00182 | 0.00198 |
+| | 3 | 4.99 | 552.5 | 505.7 | 0.00996 | 0.00181 | 0.00198 |
+| | mean | 5.01 | 549.5 | 508.2 | 0.00993 | | |
+| Side Stirring (DS5c) | 1 | 4.83 | 574.7 | 598.6 | 0.00808 | 0.00174 | 0.00167 |
+| | 2 | 4.67 | 581.4 | 552.7 | 0.00846 | 0.00172 | 0.00181 |
+| | 3 | 4.70 | 595.2 | 561.8 | 0.00842 | 0.00168 | 0.00178 |
+| | mean | 4.73 | 583.8 | 571.0 | 0.00832 | | |
+| Side (DS5d) | 1 | 4.62 | 613.5 | 579.8 | 0.00808 | 0.00163 | 0.00172 |
+| | 2 | 4.65 | 617.3 | 558.6 | 0.00842 | 0.00162 | 0.00179 |
+| | 3 | 4.56 | 632.9 | 551.9 | 0.00830 | 0.00158 | 0.00181 |
+| | mean | 4.61 | 621.2 | 563.4 | 0.00827 | | |
+
+Notes on Dataset 5:
+- In every row a equals dT/τ_rise within 1.4 %, so Wang's a is the heating rate of the linear law, the same meaning as our a.
+- The two time constants of one run differ (in 11 of 12 runs τ_decay > τ_rise); the article states in its text that the
+  heating and cooling time coefficients differ in all its experiments. Our linear law uses one k for both phases.
+- **Same curves?** The peak ΔT of the data file agrees with the mean dT of the table for DS5d (4.615 vs 4.61 °C) and is
+  close for DS5c (4.775 vs 4.73 °C), but it is lower for DS5b (4.898 vs 5.01 °C) and clearly lower for DS5a (5.253 °C,
+  below all three runs, 5.87–6.04 °C). The article does not say whether the curves of Figure 2A are the mean of these
+  runs or other runs, so these values are a reference for the setups, not the exact values of our curves.
+
+---
+
 ## Files in this folder
 
 | File | Description |
@@ -211,3 +326,6 @@ after switch-off, followed by a slower relaxation. Citation: `armentagamez2026` 
 | `gnr_10x41_peg_bare_808nm_2W.csv` | **Dataset 2** (Sánchez López de Pablo 2014) — B-GNR (314) + PEG-GNR (332) |
 | `aunr_785nm_1p2Wcm2_pmc13028931.csv` | **Dataset 3** (Armenta-Gamez 2026) — AuNR, 190 points |
 | `aunrsi_785nm_1p2Wcm2_pmc13028931.csv` | **Dataset 4** (Armenta-Gamez 2026) — AuNR@Si, 181 points |
+| `pasciak2021_au_sio2_532nm_*.csv` | **Dataset 5** (Paściak 2021, raw data) — DS5a–DS5d, 6248–6573 points each |
+| `pasciak2021_data.xlsx` | original data file of Dataset 5, as downloaded from Zenodo |
+| `convert_pasciak2021.py` | conversion of `pasciak2021_data.xlsx` into the four CSV files |

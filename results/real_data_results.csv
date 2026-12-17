@@ -26,3 +26,21 @@ dataset,method,a_est,tau_est,a_err_pct,tau_err_pct,rms_C,t_off_over_tau
 "Paściak 2021 Au@SiO2, 532 nm, front",Roper,0.00798,578.6,-2.0,1.6,0.06,4.74
 "Paściak 2021 Au@SiO2, 532 nm, front",whole-curve fit,0.00814,569.8,0.0,0.0,0.06,4.74
 "Paściak 2021 Au@SiO2, 532 nm, front",PINN + switch,0.00797,585.6,-2.1,2.8,0.06,4.74
+"Wang 2024 PtNP-shell, 1064 nm",Roper,0.15338,273.8,-3.8,2.9,0.61,4.54
+"Wang 2024 PtNP-shell, 1064 nm",whole-curve fit,0.15948,266.2,0.0,0.0,0.38,4.54
+"Wang 2024 PtNP-shell, 1064 nm",PINN + switch,0.15947,266.2,-0.0,0.0,0.38,4.54
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 1",Roper,0.30419,170.6,-35.6,26.8,7.21,2.23
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 1",whole-curve fit,0.47235,134.6,0.0,0.0,2.63,2.23
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 1",PINN + switch,0.46897,135.4,-0.7,0.7,2.63,2.23
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 2",Roper,0.31897,163.0,-33.3,23.2,6.86,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 2",whole-curve fit,0.478,132.3,0.0,0.0,2.69,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 2",PINN + switch,0.47574,132.8,-0.5,0.4,2.69,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 3",Roper,0.31775,163.0,-33.6,23.4,6.96,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 3",whole-curve fit,0.47861,132.1,0.0,0.0,2.74,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 3",PINN + switch,0.47573,132.6,-0.6,0.4,2.74,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 4",Roper,0.31205,166.3,-35.1,26.6,7.04,2.28
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 4",whole-curve fit,0.48084,131.4,0.0,0.0,2.53,2.28
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 4",PINN + switch,0.47829,132.0,-0.5,0.4,2.54,2.28
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 5",Roper,0.31566,164.4,-34.1,24.6,6.96,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 5",whole-curve fit,0.47902,131.9,0.0,0.0,2.66,2.27
+"Yang 2024 Cu2−xSe HNS, 1064 nm, cycle 5",PINN + switch,0.47648,132.5,-0.5,0.4,2.66,2.27

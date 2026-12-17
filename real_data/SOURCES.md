@@ -268,6 +268,138 @@ out-of-order time stamps and the article reports that the droplet shrinks by eva
 
 ---
 
+### Dataset 6 — Wang et al. 2024 (Source Data, not digitised)
+
+**Files:** `wang2024_ptshell_1064nm_heat_cool.csv` (DS6a; `time_s, delta_T_C, T_C, laser_on`),
+`wang2024_ptshell_1064nm_cycles.csv` (DS6b; same columns plus `cycle`),
+`wang2024_ptshell_1064nm_powers.csv` (DS6c; six curves, column `nanoparticle` as in Dataset 2)
+**Source:** the Source Data file of the article (Nature Communications prints the plotted numbers of each figure in it),
+`41467_2024_50557_MOESM4_ESM.zip` (md5 `1288644e3b6f44c1643607666c31fec3`), downloaded on 2026-12-17 from
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-50557-w/MediaObjects/41467_2024_50557_MOESM4_ESM.zip.
+Three of its files are kept unchanged:
+
+| Kept as | File in the ZIP | md5 |
+|---------|-----------------|-----|
+| `wang2024_source_data_fig2.xlsx` | `Source Data/Fig. 2.xlsx` (sheet `Figure 2f`) | `06719850890d39add9c940fbb047fd07` |
+| `wang2024_source_data_supp_fig12.xlsx` | `Source Data/Supplementary Fig. 12.xlsx` | `a2bdcb9834a5c261a68405cf5934823a` |
+| `wang2024_source_data_supp_fig14a.xlsx` | `Source Data/Supplementary Fig. 14a.xlsx` | `0cfc66ccf2208e036e2e1a5e32503220` |
+
+Converted with `convert_wang2024.py`. These are the authors' own values, so the digitisation pipeline of Section 1 does
+not apply. The conversion keeps the raw samples (no interpolation, no smoothing, no fit) and only (1) drops the samples
+before the laser switch-on, taken as the last sample before the temperature first exceeds the first sample by more than
+0.1 °C, and shifts time so that the switch-on is at t = 0, and (2) adds `delta_T_C` = T − first sample of the record.
+
+| Parameter | Value (from the article) |
+|-----------|-------|
+| Nanoparticle | PtNP-shell (Pt nanoshells) |
+| Medium | dispersion in water |
+| Concentration | 50 µg/mL (Figure 2f caption; text for Supplementary Fig. 12); not stated for Supplementary Fig. 14 |
+| Laser | 1064 nm (LWIRPD-1064-5F, Laserwave); 1 W/cm² in Figure 2; laser power I = 1 W in the efficiency calculation; 0.25–1.5 W/cm² in Supplementary Fig. 12 |
+| Sample | m = 1 g and c = 4.2 J/g in the efficiency calculation; container not stated |
+| Temperature | the Methods list a FLIR C2 thermal imager for thermal imaging; the article does not say which instrument recorded these curves |
+| Sampling | 1 s; values to 0.01 °C |
+
+| Label | Source | Content | Points | Switching (s after switch-on) | T_env | Peak |
+|-------|--------|---------|--------|-------------------------------|-------|------|
+| DS6a | Figure 2f, "Whole period" | heating and cooling | 2185 | off at 1210 | 27.0 °C | 69.00 °C (ΔT 42.00 °C) at 1202 s |
+| DS6b | Supplementary Fig. 14a | five irradiation cycles in one record | 6259 | on at 0, 1177, 2320, 3451, 4574; off at 608, 1719, 2859, 3999, 5116 | 27.0 °C | 64.59 °C |
+| DS6c | Supplementary Fig. 12 | heating only, 0.25 / 0.5 / 0.75 / 1 / 1.25 / 1.5 W/cm² | 599–600 each | on during the whole record | 27.0 °C | 34.79 / 45.26 / 52.72 / 63.57 / 70.36 / 79.17 °C |
+
+Notes on Dataset 6:
+- **DS6a switch-off.** The `Figure 2f` sheet holds the whole record and, in separate columns, the authors' cooling part.
+  The cooling part sits inside the whole record from 1212 s of the figure time on (1210 s after switch-on); this is taken
+  as the switch-off. The record ends at 27.53 °C (2184 s).
+- **DS6b switching times are inferred from the data;** the article gives only "five cycles". Switch-off is the last sample
+  before the temperature falls more than 0.3 °C below its running maximum (the rule of Section 1); switch-on of cycles
+  2–5 is the lowest sample before the temperature rises more than 0.3 °C above its running minimum. On DS6a the same
+  switch-off rule gives 1211 s instead of the authors' 1210 s. Between cycles the sample cools only to 32.26–32.76 °C; after
+  the fifth cycle it cools to 27.64 °C.
+- **Same start value.** Every curve starts at 27.0 °C, so the authors probably set the start value; T_env = 27.0 °C is
+  nominal.
+- **Different runs.** The same nominal conditions (50 µg/mL, 1 W/cm²) give different temperatures after 600 s of the
+  figure time: 65.44 °C in Figure 2e (not converted) and 65.11 °C in DS6a; DS6c (1 W/cm²) ends at 63.44 °C (599 s).
+- The Methods give the time constant τ_s = 242.25 s from the cooling stage and refer to "Fig. 3f"; the efficiency
+  calculation is Figure 2f in the article (η = 73.7 %).
+
+```bibtex
+@article{wang2024,
+  author  = {Wang, Chenlu and Zhou, Liping and Liu, Chengzhe and Qiao, Jiaming and Han, Xinrui and
+             Wang, Luyang and Liu, Yaxi and Xu, Bi and Qiu, Qinfang and Zhang, Zizhuo and Wang, Jiale and
+             Zhou, Xiaoya and Zeng, Mengqi and Yu, Lilei and Fu, Lei},
+  title   = {Pt nanoshells with a high {NIR-II} photothermal conversion efficiency mediates multimodal
+             neuromodulation against ventricular arrhythmias},
+  journal = {Nature Communications},
+  volume  = {15},
+  pages   = {6362},
+  year    = {2024},
+  doi     = {10.1038/s41467-024-50557-w},
+  note    = {Open Access, CC BY 4.0. Data from the Source Data file: Figure 2f, Supplementary Figs. 12 and 14a.}
+}
+```
+
+---
+
+### Dataset 7 — Yang et al. 2024 (Source Data, not digitised)
+
+**Files:** `yang2024_cu2xse_1064nm_cycles.csv` (DS7a), `yang2024_cu2xse_1064nm_powers.csv` (DS7b),
+`yang2024_cu2xse_1064nm_concentrations.csv` (DS7c); all with `nanoparticle, time_s, delta_T_C, T_C, laser_on`
+**Source:** the Source Data file of the article, `41467_2024_51772_MOESM4_ESM.zip` (md5 `da7e1c4402044d652f1aa313aa3c3d38`),
+downloaded on 2026-12-17 from
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-51772-1/MediaObjects/41467_2024_51772_MOESM4_ESM.zip.
+Its file `Source data/Fig. 3.xlsx` is kept unchanged as `yang2024_source_data_fig3.xlsx` (md5 `f9f92596631259b7f25b7473d3c624f3`).
+Converted with `convert_yang2024.py`.
+
+**Licence: CC BY-NC-ND 4.0** (non-commercial use; adapted material may not be shared). The CSV files are converted from
+the authors' file; check this before this folder is made public.
+
+These are the authors' own values, so the digitisation pipeline of Section 1 does not apply. The conversion keeps the raw
+samples (no interpolation, no smoothing, no fit). The laser is on from the first sample (in every curve with particles the
+second sample is already more than 0.1 °C above the first), so time starts at the first sample, and `delta_T_C` =
+T − first sample. In DS7a each cycle has its own time from 0; the record time is `time_s` + 0, 992, 1984, 2976 or 3968 s.
+
+| Parameter | Value (from the article) |
+|-----------|-------|
+| Nanoparticle | Cu2−xSe hollow nanospheres (HNSs) |
+| Medium | aqueous dispersion |
+| Concentration | DS7c: 0 (water), 20, 40, 80 µg/mL; DS7a and DS7b: not stated (see the notes) |
+| Laser | 1064 nm; DS7a: 1 W/cm² for 300 s, then cooled to room temperature naturally, five cycles (Methods); DS7b: 1.0 / 0.8 / 0.6 / 0.4 W/cm²; DS7c: 1.0 W/cm² |
+| Temperature | infrared thermal camera FLIR System E40 (Methods) |
+| Sample | volume and container not stated |
+| Sampling | 4 s; values to 0.1 °C |
+
+| Label | Source | Content | Points | t_off | T_env | Peak |
+|-------|--------|---------|--------|-------|-------|------|
+| DS7a | Fig. 3i, cycles 1–5 | heating and cooling, 0–988 s each | 248 each | 300 s (Methods) | 22.0 °C | 73.9 / 74.0 / 73.8 / 73.9 / 73.9 °C |
+| DS7b | Fig. 3d | heating only, 0–300 s | 76 each | — | 21.0 °C | 73.9 / 65.9 / 57.3 / 49.3 °C |
+| DS7c | Fig. 3e | heating only, 0–300 s | 76 each | — | 21.0 °C | 25.3 / 50.0 / 61.6 / 73.9 °C |
+
+Notes on Dataset 7:
+- **One measurement appears four times.** The 1.0 W/cm² curve of Fig. 3d and the 80 µg/mL curve of Fig. 3e are equal in
+  every sample. The heating part of cycle 1 (Fig. 3i) has the same values except its first sample (22.0 instead of 21.0 °C),
+  and Fig. 3g (heating and cooling, not converted) equals cycle 1 except its first sample (23.0 °C). The first sample
+  therefore seems to be set by hand, and T_env is uncertain by up to 2 °C. By the same equality, DS7a cycle 1 and DS7b
+  were probably measured at 80 µg/mL; the article does not say so.
+- In cycles 1–3 the last sample equals the first (22.0 °C); cycles 4 and 5 end at 22.2 and 22.3 °C.
+- The temperature drops between 300 and 304 s in every cycle (73.8 → 71.5 °C in cycle 1), consistent with t_off = 300 s.
+- The article gives τ_s = 163.3 s from the cooling period of Fig. 3g and η ≈ 67.0 %.
+
+```bibtex
+@article{yang2024,
+  author  = {Yang, Lu and Zhao, Zhiyu and Tian, Boshi and Yang, Meiqi and Dong, Yushan and Zhou, Bingchen and
+             Gai, Shili and Xie, Ying and Lin, Jun},
+  title   = {A singular plasmonic-thermoelectric hollow nanostructure inducing apoptosis and cuproptosis for
+             catalytic cancer therapy},
+  journal = {Nature Communications},
+  volume  = {15},
+  pages   = {7499},
+  year    = {2024},
+  doi     = {10.1038/s41467-024-51772-1},
+  note    = {Open Access, CC BY-NC-ND 4.0. Data from the Source Data file: Figure 3d, 3e and 3i.}
+}
+```
+
+---
+
 ## 3 · a and k reported by the authors
 
 Only numbers printed in the articles are listed (read 2026-12-16 from the PMC full texts and, for Dataset 5, the
@@ -279,6 +411,8 @@ supporting information). Where an article gives a time constant τ, k = 1/τ is 
 | DS2a, DS2b | not reported | not reported for the GNR curves | Sánchez 2014 | — |
 | DS3, DS4 | not reported | not reported | Armenta-Gamez 2026 (gives only η = 90 % and 48 %, Table 1) | — |
 | DS5a–DS5d | see the table below | see the table below | Paściak 2021, SI Table S2 | uncertain, see the note below |
+| DS6a | not reported | 0.00413 (τ_s = 242.25 s from the cooling stage, Methods; read 2026-12-17) | Wang 2024 | probably: Figure 2f is the efficiency calculation at 1064 nm, but the Methods refer to "Fig. 3f" |
+| DS7a | not reported | 0.00612 (τ_s = 163.3 s from the cooling period of Fig. 3g; read 2026-12-17) | Yang 2024 | yes for cycle 1: Fig. 3g equals cycle 1 except its first sample |
 
 Sánchez 2014 gives one related number that does **not** come from the GNR curves: a calibration with an electric
 resistor in the same 500 µL volume gives the system time constant τ = 256.05 s (Table 1; k = 1/τ = 0.00391 1/s),
@@ -329,3 +463,13 @@ Notes on Dataset 5:
 | `pasciak2021_au_sio2_532nm_*.csv` | **Dataset 5** (Paściak 2021, raw data) — DS5a–DS5d, 6248–6573 points each |
 | `pasciak2021_data.xlsx` | original data file of Dataset 5, as downloaded from Zenodo |
 | `convert_pasciak2021.py` | conversion of `pasciak2021_data.xlsx` into the four CSV files |
+| `wang2024_ptshell_1064nm_heat_cool.csv` | **Dataset 6a** (Wang 2024, Source Data) — heating and cooling, 2185 points, 1 s |
+| `wang2024_ptshell_1064nm_cycles.csv` | **Dataset 6b** (Wang 2024, Source Data) — five cycles, 6259 points, 1 s |
+| `wang2024_ptshell_1064nm_powers.csv` | **Dataset 6c** (Wang 2024, Source Data) — heating only, six power densities, 599–600 points each |
+| `wang2024_source_data_*.xlsx` | original files of Dataset 6 (Figure 2, Supplementary Figs. 12 and 14a), unchanged from the Source Data ZIP |
+| `convert_wang2024.py` | conversion of the three `wang2024_source_data_*.xlsx` files into the Dataset 6 CSV files |
+| `yang2024_cu2xse_1064nm_cycles.csv` | **Dataset 7a** (Yang 2024, Source Data) — five heating/cooling cycles, 248 points each, 4 s |
+| `yang2024_cu2xse_1064nm_powers.csv` | **Dataset 7b** (Yang 2024, Source Data) — heating only, four power densities, 76 points each |
+| `yang2024_cu2xse_1064nm_concentrations.csv` | **Dataset 7c** (Yang 2024, Source Data) — heating only, water and three concentrations, 76 points each |
+| `yang2024_source_data_fig3.xlsx` | original file of Dataset 7 (Figure 3), unchanged from the Source Data ZIP |
+| `convert_yang2024.py` | conversion of `yang2024_source_data_fig3.xlsx` into the Dataset 7 CSV files |
